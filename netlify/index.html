@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UnityCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark">U</span>
+      <span>UnityCare</span>
+    </a>
+    <nav class="nav" id="mainNav"></nav>
+  </header>
+
+  <main id="app" class="app-shell"></main>
+
+  <template id="loginTemplate">
+    <section class="auth-layout">
+      <div class="auth-copy">
+        <span class="eyebrow">Connected healthcare</span>
+        <h1>UnityCare</h1>
+        <p>Search doctors, book appointments, manage requests, and join teleconsultations from a Netlify-ready web app.</p>
+      </div>
+      <form class="auth-card" id="loginForm">
+        <h2>Sign in</h2>
+        <p class="muted">Use one of the demo accounts or create your own in code later.</p>
+        <label>
+          Username
+          <input name="username" autocomplete="username" required placeholder="john.patient">
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" autocomplete="current-password" required placeholder="DemoPass123">
+        </label>
+        <button class="button primary" type="submit">Sign in</button>
+        <div class="demo-grid">
+          <button type="button" data-demo-login="patient">Patient Demo</button>
+          <button type="button" data-demo-login="doctor">Doctor Demo</button>
+          <button type="button" data-demo-login="admin">Admin Demo</button>
+        </div>
+        <p class="form-message" id="loginMessage"></p>
+      </form>
+    </section>
+  </template>
+
+  <script src="./assets/app.js" type="module"></script>
+</body>
+</html>
