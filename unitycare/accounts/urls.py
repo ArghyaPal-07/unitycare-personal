@@ -5,7 +5,7 @@ from .views import (
     signup_doctor, signup_patient, signup_hospital, signup_redirect,
     dashboard, doctor_dashboard, patient_dashboard, hospital_dashboard,
     doctors_list, hospitals_list, appointments_view, teleconferencing_view,
-    profile_view, feedback_view, report_problem_view,
+    profile_view, delete_account_view, delete_doctor_account_view, feedback_view, report_problem_view,
 )
 
 urlpatterns = [
@@ -24,6 +24,7 @@ urlpatterns = [
 
     # Public directories
     path('doctors/', doctors_list, name='doctors_list'),
+    path('doctors/<int:doctor_id>/delete/', delete_doctor_account_view, name='delete_doctor_account'),
     path('hospitals/', hospitals_list, name='hospitals_list'),
     
     # Services
@@ -32,6 +33,7 @@ urlpatterns = [
     
     # Account management
     path('profile/', profile_view, name='profile'),
+    path('delete-account/', delete_account_view, name='delete_account'),
     path('feedback/', feedback_view, name='feedback'),
     path('report-problem/', report_problem_view, name='report_problem'),
 ]

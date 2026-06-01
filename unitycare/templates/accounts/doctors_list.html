@@ -24,7 +24,15 @@
               <div class="text-muted small">Username: {{ d.username }}{% if d.email %} · {{ d.email }}{% endif %}</div>
               <div class="text-muted small">ID: {{ d.id }}</div>
             </div>
-            <a class="btn btn-sm btn-outline-primary" href="{% url 'patient_dashboard' %}">Book</a>
+            <div class="d-flex gap-2">
+              <a class="btn btn-sm btn-outline-primary" href="{% url 'patient_dashboard' %}">Book</a>
+              {% if can_manage_doctors %}
+                <form method="post" action="{% url 'delete_doctor_account' d.id %}" onsubmit="return confirm('Delete doctor account {{ d.username }}? This cannot be undone.');">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+              {% endif %}
+            </div>
           </li>
         {% empty %}
           <li class="list-group-item text-muted">No doctors registered yet.</li>

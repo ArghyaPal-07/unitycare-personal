@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Account - UnityCare{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+      <div class="card card-shadow">
+        <div class="card-body p-4">
+          <h1 class="h3 mb-3 text-danger">Delete account</h1>
+          <p class="text-muted">
+            This will permanently delete your account and any appointments connected to it.
+          </p>
+          <p>
+            You are signed in as <strong>{{ request.user.username }}</strong>
+            {% if request.user.email %}({{ request.user.email }}){% endif %}.
+          </p>
+
+          <form method="post" class="d-flex gap-2 mt-4">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Delete my account</button>
+            <a href="{% url 'profile' %}" class="btn btn-outline-secondary">Cancel</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

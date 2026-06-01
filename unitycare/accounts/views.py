@@ -1,7 +1,8 @@
-from django.contrib.auth import login, authenticate
+from django.contrib import messages
+from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -12,6 +13,14 @@ import uuid
 from .forms import DoctorSignUpForm, PatientSignUpForm, HospitalSignUpForm
 from .models import User, Doctor, Patient, Hospital
 from appointment.models import Appointment
+
+
+def is_admin_user(user):
+    return user.is_authenticated and (
+        user.is_staff
+        or user.is_superuser
+        or user.role == User.Roles.HOSPITAL
+    )
 
 
 def signup_doctor(request):
@@ -175,7 +184,29 @@ def doctors_list(request):
     doctors = [doctor_dict(u) for u in list(doctors_qs)] + [doctor_dict(u) for u in list(base_doctors_qs)]
     # Sort by name
     doctors.sort(key=lambda d: d['name'].lower())
-    return render(request, 'accounts/doctors_list.html', { 'doctors': doctors })
+    return render(request, 'accounts/doctors_list.html', {
+        'doctors': doctors,
+        'can_manage_doctors': is_admin_user(request.user),
+    })
+
+
+@login_required
+def delete_doctor_account_view(request, doctor_id):
+    if not is_admin_user(request.user):
+        messages.error(request, 'You do not have permission to delete doctor accounts.')
+        return redirect('doctors_list')
+
+    if request.method != 'POST':
+        return redirect('doctors_list')
+
+    doctor = Doctor.objects.filter(id=doctor_id).first()
+    if doctor is None:
+        doctor = get_object_or_404(User, id=doctor_id, role=User.Roles.DOCTOR)
+
+    username = doctor.username
+    doctor.delete()
+    messages.success(request, f'Doctor account "{username}" was deleted.')
+    return redirect('doctors_list')
 
 
 def doctors_list_api(request):
@@ -219,6 +250,17 @@ def profile_view(request):
         return JsonResponse({'status': 'success'})
     
     return render(request, 'accounts/profile.html')
+
+
+@login_required
+def delete_account_view(request):
+    if request.method == 'POST':
+        user = request.user
+        logout(request)
+        user.delete()
+        return redirect('home')
+
+    return render(request, 'accounts/delete_account.html')
 
 
 @login_required

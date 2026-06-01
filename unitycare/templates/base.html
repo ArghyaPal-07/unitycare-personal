@@ -92,6 +92,7 @@
                 <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="fas fa-user me-2"></i>Profile</a></li>
                 <li><a class="dropdown-item" href="{% url 'feedback' %}"><i class="fas fa-comment me-2"></i>Feedback</a></li>
                 <li><a class="dropdown-item" href="{% url 'report_problem' %}"><i class="fas fa-exclamation-triangle me-2"></i>Report Problem</a></li>
+                <li><a class="dropdown-item text-danger" href="{% url 'delete_account' %}"><i class="fas fa-user-times me-2"></i>Delete Account</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
               </ul>
@@ -111,6 +112,16 @@
       </div>
     </div>
   </nav>
+
+  {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} mb-2" role="alert">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
 
   <main class="py-5">
     {% block content %}{% endblock %}
